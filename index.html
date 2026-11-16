@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07142b">
+  <title>Advanced CSS Loaders Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Advanced CSS Loaders Animation</h1>
+
+    <section class="demo">
+      <div class="preview">
+        <h2>Liquid Blob</h2>
+        <div class="blob" aria-label="Animated liquid blob"></div>
+      </div>
+      <div class="code">
+        <pre><code>&lt;div class="liquid-blob"&gt;&lt;/div&gt;
+
+.liquid-blob {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #6ee7b7, #f87171);
+  border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+  animation: blob 4s ease-in-out infinite;
+}
+
+@keyframes blob {
+  0%, 100% {
+    border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+    transform: rotate(0deg);
+  }
+  50% {
+    border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%;
+    transform: rotate(360deg);
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="demo">
+      <div class="preview">
+        <h2>3D Flip Box</h2>
+        <div class="flip-scene" aria-label="Animated three-dimensional flip box">
+          <div class="flip-box"></div>
+        </div>
+      </div>
+      <div class="code">
+        <pre><code>&lt;div class="flip-box"&gt;&lt;/div&gt;
+
+.flip-box {
+  width: 100px;
+  height: 100px;
+  background: #6c5ce7;
+  transform-style: preserve-3d;
+  animation: flip 3s infinite;
+}
+
+@keyframes flip {
+  0% {
+    transform: perspective(1200px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(180deg);
+    background: #a29bfe;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(360deg);
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="demo">
+      <div class="preview">
+        <h2>Equalizer Wave</h2>
+        <div class="equalizer" aria-label="Animated equalizer bars">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="code">
+        <pre><code>&lt;div class="equalizer"&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+.equalizer span {
+  width: 5px;
+  background: #00f5d4;
+  margin: 0 2px;
+  animation: equalize 1s infinite ease-in-out;
+}
+
+@keyframes equalize {
+  0%, 100% { height: 10px; }
+  50% { height: 40px; }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="demo">
+      <div class="preview">
+        <h2>Radar Pulse</h2>
+        <div class="radar" aria-label="Radar pulse animation">
+          <span></span><i></i>
+        </div>
+      </div>
+      <div class="code">
+        <pre><code>&lt;div class="radar"&gt;&lt;/div&gt;
+
+.radar {
+  width: 80px;
+  height: 80px;
+  background: #ff6b6b;
+  border-radius: 50%;
+  position: relative;
+}
+
+.radar::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: rgba(255,107,107,.3);
+  animation: radar 2s infinite;
+}
+
+@keyframes radar {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
